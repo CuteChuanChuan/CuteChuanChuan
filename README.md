@@ -1,64 +1,35 @@
-<div align="center">
-
 # Raymond Hung
 
-**Data Engineer | Apache Open Source Contributor**
+Data engineer interested in query engines, columnar storage, and distributed systems. In my own time I contribute to open source data systems, mostly [Apache DataFusion](https://github.com/apache/datafusion) and [arrow-rs](https://github.com/apache/arrow-rs) in Rust.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-cutechuanchuan.github.io-0077B6?style=for-the-badge&logo=hugo&logoColor=white)](https://cutechuanchuan.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-yuchuanhung-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yuchuanhung/)
-[![GitHub](https://img.shields.io/badge/GitHub-CuteChuanChuan-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/CuteChuanChuan)
+[Blog](https://raymondhung.dev/) · [LinkedIn](https://www.linkedin.com/in/yuchuanhung/)
 
-</div>
+## Selected work
 
----
+**Correctness**
 
-## Tech Stack
+- Fixed wrong query results when an aggregate groups by columns that share a name and feeds a partitioned hash join ([datafusion#27529](https://github.com/apache/datafusion/pull/27529))
+- Fixed outer sort-merge joins failing when a join filter reads NULL-padded columns ([datafusion#26027](https://github.com/apache/datafusion/pull/26027))
+- Fixed `HashJoinExec` probe metrics that were wrong when one probe batch produced several output chunks ([datafusion#25272](https://github.com/apache/datafusion/pull/25272))
 
-**Data Processing & Query Engines**
+**Performance**
 
-![Apache Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![Apache DataFusion](https://img.shields.io/badge/Apache_DataFusion-1B6AC6?style=flat-square&logo=apache&logoColor=white)
-![Apache Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-![Apache Iceberg](https://img.shields.io/badge/Apache_Iceberg-0288D1?style=flat-square&logo=apache&logoColor=white)
-![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Polars](https://img.shields.io/badge/Polars-CD792C?style=flat-square&logo=polars&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+- Specialized the `scatter` kernel by type, making `CASE` divide-by-zero protection 1.5–2.5x faster in benchmarks when the data contains zeros ([datafusion#20498](https://github.com/apache/datafusion/pull/20498))
+- Reused cached dictionary slots across batches in vectorized group-by comparison ([datafusion#25652](https://github.com/apache/datafusion/pull/25652))
+- Stopped Comet's native Parquet writer from creating one row group per batch on HDFS ([datafusion-comet#7936](https://github.com/apache/datafusion-comet/pull/7936))
 
-**Languages**
+**Features**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
-![Scala](https://img.shields.io/badge/Scala-DC322F?style=flat-square&logo=scala&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+- Added a builder API for Parquet Bloom filter properties ([arrow-rs#9877](https://github.com/apache/arrow-rs/pull/9877), [write-up](https://raymondhung.dev/posts/2026-11-arrow-rs-bloom-filter-builder/))
+- Added Spark-compatible `json_tuple` ([datafusion#20412](https://github.com/apache/datafusion/pull/20412), [write-up](https://cutechuanchuan.github.io/posts/datafusion-json-tuple/)) and `size` ([datafusion#19592](https://github.com/apache/datafusion/pull/19592))
 
-**Infrastructure**
+All merged PRs: [DataFusion](https://github.com/apache/datafusion/pulls?q=is%3Apr+author%3ACuteChuanChuan+is%3Amerged) · [arrow-rs](https://github.com/apache/arrow-rs/pulls?q=is%3Apr+author%3ACuteChuanChuan+is%3Amerged) · [Comet](https://github.com/apache/datafusion-comet/pulls?q=is%3Apr+author%3ACuteChuanChuan+is%3Amerged) · [Ballista](https://github.com/apache/datafusion-ballista/pulls?q=is%3Apr+author%3ACuteChuanChuan+is%3Amerged) · [Iceberg](https://github.com/apache/iceberg/pulls?q=is%3Apr+author%3ACuteChuanChuan+is%3Amerged)
 
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+## Interested in
 
----
+Join execution, dynamic filter pushdown and spilling in DataFusion.
 
-## Open Source Contributions
+## Tech stack
 
-Merged PRs across 5 Apache projects:
-
-| Project | Focus |
-|---------|-------|
-| [**Apache DataFusion**](https://github.com/apache/datafusion) | Spark-compatible functions (`json_tuple`, `size`), doc formatting, benchmarks |
-| [**Apache DataFusion-Comet**](https://github.com/apache/datafusion-comet) | QueryPlanSerde modular refactoring (Spark accelerator plugin) |
-| [**Apache DataFusion-Ballista**](https://github.com/apache/datafusion-ballista) | Configurable gRPC timeouts for distributed query engine |
-| [**Apache Iceberg**](https://github.com/apache/iceberg) | ErrorProne fixes, test naming, docs |
-| [**Apache Ozone**](https://github.com/apache/ozone) | Dead code removal |
-
----
-
-## Blog
-
-Technical articles on my open source work: [cutechuanchuan.github.io/posts](https://cutechuanchuan.github.io/posts/)
-
-- [Implementing Spark-Compatible `json_tuple` in Apache DataFusion](https://cutechuanchuan.github.io/posts/datafusion-json-tuple/)
-- [Refactoring QueryPlanSerde in Apache DataFusion-Comet](https://cutechuanchuan.github.io/posts/comet-queryplanserde/)
-- [Making gRPC Timeouts Configurable in Apache DataFusion-Ballista](https://cutechuanchuan.github.io/posts/ballista-grpc-timeout/)
-- [Fixing ErrorProne Warnings Across Apache Iceberg](https://cutechuanchuan.github.io/posts/iceberg-errorprone/)
+- **Languages:** Rust, Python, Scala
+- **Data:** Spark, Iceberg, Kafka
